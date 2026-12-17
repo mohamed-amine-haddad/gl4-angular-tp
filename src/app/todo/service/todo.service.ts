@@ -1,25 +1,21 @@
-import { Injectable, inject } from '@angular/core';
-import { Todo } from '../model/todo';
+import { Injectable, inject, computed, signal } from '@angular/core';
+import { Todo, TodoStatus } from '../model/todo';
 import { LoggerService } from '../../services/logger.service';
-
-let n = 1;
 
 @Injectable({
   providedIn: 'root',
 })
 export class TodoService {
-  private loggerService = inject(LoggerService);
+  private readonly loggerService = inject(LoggerService);
 
-  private todos: Todo[] = [];
+  // Source unique de vérité, modifiable seulement ici
+  private readonly _todos = signal<Todo[]>([]);
+  readonly todos = this._todos.asReadonly();
 
-  /**
-   * elle retourne la liste des todos
-   *
-   * @returns Todo[]
-   */
-  getTodos(): Todo[] {
-    return this.todos;
-  }
+  // Listes dérivées
+  readonly waiting = this.byStatus('waiting');
+  readonly inProgress = this.byStatus('in progress');
+  readonly done = this.byStatus('done');
 
   /**
    *Elle permet d'ajouter un todo
@@ -28,7 +24,20 @@ export class TodoService {
    *
    */
   addTodo(todo: Todo): void {
-    this.todos.push(todo);
+    this._todos.update((todos) => [...todos, todo]);
+  }
+
+  /**
+   * Permet de modifier le statut d'un todo
+   *
+   * @param id: string
+   * @param status: TodoStatus
+   *
+   */
+  changeStatus(id: string, status: TodoStatus): void {
+    this._todos.update((todos) =>
+      todos.map((todo) => (todo.id === id ? { ...todo, status } : todo)),
+    );
   }
 
   /**
@@ -36,20 +45,20 @@ export class TodoService {
    *
    * @param todo: Todo
    * @returns boolean
+   * 
    */
-  deleteTodo(todo: Todo): boolean {
-    const index = this.todos.indexOf(todo);
-    if (index > -1) {
-      this.todos.splice(index, 1);
-      return true;
-    }
-    return false;
+  deleteTodo(id: string): void {
+    this._todos.update((todos) => todos.filter((todo) => todo.id !== id));
   }
 
   /**
    * Logger la liste des todos
    */
   logTodos() {
-    this.loggerService.logger(this.todos);
+    this.loggerService.logger(this._todos());
+  }
+
+  private byStatus(status: TodoStatus) {
+    return computed(() => this._todos().filter((todo) => todo.status === status));
   }
 }

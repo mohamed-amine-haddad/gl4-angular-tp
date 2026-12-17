@@ -7,24 +7,20 @@ import { FormsModule } from '@angular/forms';
     selector: 'app-todo',
     templateUrl: './todo.component.html',
     styleUrls: ['./todo.component.css'],
-    providers: [TodoService],
     changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule]
 })
 export class TodoComponent {
   private todoService = inject(TodoService);
 
-  todos: Todo[] = [];
+  todos = this.todoService.todos;
   todo = new Todo();
-  constructor() {
-    this.todos = this.todoService.getTodos();
-  }
   addTodo() {
     this.todoService.addTodo(this.todo);
     this.todo = new Todo();
   }
 
   deleteTodo(todo: Todo) {
-    this.todoService.deleteTodo(todo);
+  this.todoService.deleteTodo(todo.id);
   }
 }
