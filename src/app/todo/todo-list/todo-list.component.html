@@ -1,0 +1,16 @@
+<div class="p-2 h-100" [style.backgroundColor]="color()">
+  <h5>{{ title() }}</h5>
+  <ul class="list-group">
+    @for (todo of todos(); track todo.id) {
+      <li class="list-group-item">
+        {{ todo.name }} : {{ todo.content }}
+        <select class="form-select" (change)="onStatusChange(todo, $event)">
+          @for (status of statuses; track status) {
+            <option [value]="status" [selected]="status === todo.status">{{ status }}</option>
+          }
+        </select>
+        <button type="button" class="btn btn-sm btn-danger mt-1" (click)="remove.emit(todo)">delete</button>
+      </li>
+    }
+  </ul>
+</div>

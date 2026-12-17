@@ -1,17 +1,14 @@
+<div class="d-flex gap-2 mb-3">
+  <input [(ngModel)]="name" type="text" class="form-control" placeholder="name">
+  <input [(ngModel)]="content" type="text" class="form-control" placeholder="content">
+  <button (click)="addTodo()" [disabled]="!canAdd()" class="btn btn-primary">add</button>
+</div>
+
 <div class="row">
-  <div class="col">
-    <ol class="list-group">
-      @for (todo of todos(); track todo.id) {
-        <li class="list-group-item">
-          {{todo.name}} : {{todo.content}}
-          <i (click)="deleteTodo(todo)" class="fa fa-trash" aria-hidden="true"></i>
-        </li>
-      }
-    </ol>
-  </div>
-  <div class="col">
-  name: <input [(ngModel)]="name" type="text" class="form-control">
-  content: <input [(ngModel)]="content" type="text" class="form-control">
-  <button (click)="addTodo()" [disabled]="!canAdd()" class="btn btn-primary m-2">add</button>
-  </div>
+  <app-todo-list class="col" title="Waiting" color="lightgray" [todos]="waiting()"
+    (statusChange)="changeStatus($event)" (remove)="deleteTodo($event)" />
+  <app-todo-list class="col" title="In Progress Todos" color="khaki" [todos]="inProgress()"
+    (statusChange)="changeStatus($event)" (remove)="deleteTodo($event)" />
+  <app-todo-list class="col" title="Done Todos" color="lightgreen" [todos]="done()"
+    (statusChange)="changeStatus($event)" (remove)="deleteTodo($event)" />
 </div>

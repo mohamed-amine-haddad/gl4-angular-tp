@@ -1,4 +1,5 @@
 export type TodoStatus = 'waiting' | 'in progress' | 'done';
+export const TODO_STATUSES: readonly TodoStatus[] = ['waiting', 'in progress', 'done'];
 
 export class Todo {
   constructor(
