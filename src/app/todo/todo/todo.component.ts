@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, inject, computed, signal } from '@angular/core';
 import { Todo } from '../model/todo';
 import { TodoService } from '../service/todo.service';
 import { FormsModule } from '@angular/forms';
@@ -7,20 +7,25 @@ import { FormsModule } from '@angular/forms';
     selector: 'app-todo',
     templateUrl: './todo.component.html',
     styleUrls: ['./todo.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [FormsModule]
 })
 export class TodoComponent {
-  private todoService = inject(TodoService);
+  private readonly todoService = inject(TodoService);
 
-  todos = this.todoService.todos;
-  todo = new Todo();
-  addTodo() {
-    this.todoService.addTodo(this.todo);
-    this.todo = new Todo();
+  readonly todos = this.todoService.todos;
+  readonly name = signal('');
+  readonly content = signal('');
+  readonly canAdd = computed(
+    () => !!this.name().trim() && !!this.content().trim(),
+  );
+  addTodo(): void {
+    if (!this.canAdd()) return;
+    this.todoService.addTodo(new Todo(this.name().trim(), this.content().trim()));
+    this.name.set('');
+    this.content.set('');
   }
 
-  deleteTodo(todo: Todo) {
+  deleteTodo(todo: Todo): void {
   this.todoService.deleteTodo(todo.id);
   }
 }
