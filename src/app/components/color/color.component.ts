@@ -1,11 +1,13 @@
 import { Component, Input, OnInit, ChangeDetectionStrategy, inject } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
+import { RainbowDirective } from "../../directives/rainbow.directive";
 
 @Component({
     selector: "app-color",
     templateUrl: "./color.component.html",
     styleUrls: ["./color.component.css"],
-    changeDetection: ChangeDetectionStrategy.Eager
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [RainbowDirective]
 })
 export class ColorComponent implements OnInit {
   private activatedRoute = inject(ActivatedRoute);
