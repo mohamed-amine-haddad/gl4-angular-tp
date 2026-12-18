@@ -55,33 +55,39 @@
                     routerLinkActive="active text-primary"
                     >Word</a
                     >
-                    <a
-                      class="nav-link"
-                      [routerLink]="['admin', 'color']"
+                    <a 
+                      class="nav-link" 
+                      [routerLink]="['ttc']" 
                       routerLinkActive="active text-primary"
-                      >Color</a
+                      >TTC</a
                       >
                       <a
                         class="nav-link"
-                        [routerLink]="['rh']"
+                        [routerLink]="['admin', 'color']"
                         routerLinkActive="active text-primary"
-                        >Rh</a
+                        >Color</a
                         >
-                        @if (!authService.isAuthenticated()) {
-                          <a
-                            class="nav-link"
-                            [routerLink]="['login']"
-                            routerLinkActive="active text-primary"
-                            >Login</a
-                            >
-                          }
-                          @if (authService.isAuthenticated()) {
+                        <a
+                          class="nav-link"
+                          [routerLink]="['rh']"
+                          routerLinkActive="active text-primary"
+                          >Rh</a
+                          >
+                          @if (!authService.isAuthenticated()) {
                             <a
                               class="nav-link"
-                              (click)="logout()"
-                              >Logout</a
+                              [routerLink]="['login']"
+                              routerLinkActive="active text-primary"
+                              >Login</a
                               >
                             }
+                            @if (authService.isAuthenticated()) {
+                              <a
+                                class="nav-link"
+                                (click)="logout()"
+                                >Logout</a
+                                >
+                              }
                           </div>
                         </div>
                       </div>
