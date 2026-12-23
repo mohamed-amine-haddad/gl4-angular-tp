@@ -1,4 +1,4 @@
-@if (cv) {
+@if (cv(); as cv) {
   <div class="card-container">
     <div class="card">
       <div class="front">
@@ -10,7 +10,7 @@
         </div>
         <div class="content">
           <div class="main">
-            <h3 class="name">{{cv.firstname}} {{cv.name}}</h3>
+            <h3 class="name">{{fullName()}}</h3>
             <p class="profession">{{cv.job}}</p>
             <p class="text-center">"I'm the new Sinatra, and since I made it here I can make it anywhere, yeah, they
             love me everywhere"</p>
