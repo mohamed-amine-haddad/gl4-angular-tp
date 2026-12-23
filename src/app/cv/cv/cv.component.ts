@@ -20,8 +20,7 @@ export class CvComponent {
   private cvService = inject(CvService);
 
   cvs: Cv[] = [];
-  selectedCv: Cv | null = null;
-  /*   selectedCv: Cv | null = null; */
+  readonly selectedCv = this.cvService.selectedCv;
   date = new Date();
 
   constructor() {
@@ -38,6 +37,5 @@ export class CvComponent {
     });
     this.logger.logger("je suis le cvComponent");
     this.toastr.info("Bienvenu dans notre CvTech");
-    this.cvService.selectCv$.subscribe((cv) => (this.selectedCv = cv));
   }
 }
