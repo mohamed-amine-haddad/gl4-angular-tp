@@ -1,4 +1,4 @@
-import { Component, input, ChangeDetectionStrategy, inject } from "@angular/core";
+import { Component, input, inject } from "@angular/core";
 import { Cv } from "../model/cv";
 import { CvService } from "../services/cv.service";
 import { DefaultImagePipe } from "../pipes/default-image.pipe";
@@ -7,7 +7,6 @@ import { DefaultImagePipe } from "../pipes/default-image.pipe";
     selector: "app-item",
     templateUrl: "./item.component.html",
     styleUrls: ["./item.component.css"],
-    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [DefaultImagePipe]
 })
 export class ItemComponent {

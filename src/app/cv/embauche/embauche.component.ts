@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { EmbaucheService } from '../services/embauche.service';
 import { ItemComponent } from '../item/item.component';
 
@@ -6,7 +6,6 @@ import { ItemComponent } from '../item/item.component';
     selector: 'app-embauche',
     templateUrl: './embauche.component.html',
     styleUrls: ['./embauche.component.css'],
-    changeDetection: ChangeDetectionStrategy.Eager,
     imports: [ItemComponent]
 })
 export class EmbaucheComponent {
