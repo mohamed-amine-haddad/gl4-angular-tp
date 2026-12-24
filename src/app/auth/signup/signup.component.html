@@ -1,0 +1,16 @@
+<form #signupForm="ngForm" (ngSubmit)="signup(signupForm.value)">
+  <div class="mb-3">
+    <label for="signupEmail" class="form-label">Email address</label>
+    <input #emailInput="ngModel" ngModel name="email" type="email" email required
+      class="form-control" id="signupEmail">
+    @if (emailInput.invalid && emailInput.touched) {
+      <div class="alert alert-danger">Veuillez saisir un email correct</div>
+    }
+  </div>
+  <div class="mb-3">
+    <label for="signupPassword" class="form-label">Password</label>
+    <input ngModel name="password" type="password" required minlength="4"
+      class="form-control" id="signupPassword">
+  </div>
+  <button type="submit" class="btn btn-primary" [disabled]="signupForm.invalid">S'inscrire</button>
+</form>

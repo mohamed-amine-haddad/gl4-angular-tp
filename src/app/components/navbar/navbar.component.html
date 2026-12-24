@@ -80,6 +80,12 @@
                               routerLinkActive="active text-primary"
                               >Login</a
                               >
+                            <a
+                              class="nav-link"
+                              [routerLink]="['signup']"
+                              routerLinkActive="active text-primary"
+                              >Signup</a
+                            >
                             }
                             @if (authService.isAuthenticated()) {
                               <a

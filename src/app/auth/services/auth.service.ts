@@ -32,6 +32,10 @@ export class AuthService {
     );
   }
 
+  signup(credentials: CredentialsDto): Observable<User> {
+    return this.http.post<User>(API.signup, credentials);
+  }
+
   logout(): void {
     this.clearStorage();
     this._user.set(null);

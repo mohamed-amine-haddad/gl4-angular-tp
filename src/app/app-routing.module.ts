@@ -6,6 +6,7 @@ import { ColorComponent } from "./components/color/color.component";
 import { FrontComponent } from "./templates/front/front.component";
 import { AdminComponent } from "./templates/admin/admin.component";
 import { LoginComponent } from "./auth/login/login.component";
+import { SignupComponent } from "./auth/signup/signup.component";
 import { NF404Component } from "./components/nf404/nf404.component";
 import { AuthGuard } from "./auth/guards/auth.guard";
 import { AddCvComponent } from "./cv/add-cv/add-cv.component";
@@ -16,6 +17,7 @@ import { TtcComponent } from "./components/ttc/ttc.component";
 
 const routes: Route[] = [
   { path: "login", component: LoginComponent },
+  { path: "signup", component: SignupComponent },
   { path: "rh", component: RhComponent },
   {
     path: "cv",
