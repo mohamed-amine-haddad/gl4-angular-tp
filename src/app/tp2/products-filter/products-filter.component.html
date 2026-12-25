@@ -1,20 +1,34 @@
 <p>products-filter Exo</p>
 
-<input class="form-control"  #form type="text"   placeholder="Search products">
-<select class="form-control" #filter>
-  <option value="">All</option>
+<input
+  #searchInput
+  class="form-control"
+  type="text"
+  placeholder="Search products"
+  aria-label="Recherche"
+  [value]="search()"
+  (input)="search.set(searchInput.value)"
+>
+<select
+  #categorySelect
+  class="form-control"
+  aria-label="Catégorie"
+  (change)="category.set(categorySelect.value)"
+>
+  <option value="" [selected]="category() === ''">All</option>
   @for (c of categories; track c) {
-  <option [value]="c">{{ c }}</option>
+    <option [value]="c" [selected]="c === category()">{{ c }}</option>
   }
 </select>
 <section>
-  <button class="btn btn-danger" (click)="reset()">Reset</button>
+  <button type="button" class="btn btn-danger" (click)="reset()">Reset</button>
 </section>
 <ul class="list-group">
-  @for (product of products; track product.name) {
-  <li class="list-group-item">
-    {{ product.name }} <small>({{ product.category }})</small>
-  </li>
+  @for (product of filteredProducts(); track product.name) {
+    <li class="list-group-item">
+      {{ product.name }} <small>({{ product.category }})</small>
+    </li>
+  } @empty {
+    <li class="list-group-item">Aucun produit trouvé</li>
   }
 </ul>
-

@@ -79,6 +79,12 @@
                             routerLinkActive="active text-primary"
                             >Currency</a
                           >
+                          <a
+                            class="nav-link"
+                            [routerLink]="['products-filter']"
+                            routerLinkActive="active text-primary"
+                            >Products Filter</a
+                          >
                           @if (!authService.isAuthenticated()) {
                             <a
                               class="nav-link"
