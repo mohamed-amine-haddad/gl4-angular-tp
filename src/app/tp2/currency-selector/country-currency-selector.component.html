@@ -1,10 +1,26 @@
 <h1>Currency Selector</h1>
 <hr>
-<select class="form-control" >
-    <option>country</option>
+<select
+  #countrySelect
+  class="form-control"
+  aria-label="Pays"
+  (change)="selectedCountryName.set(countrySelect.value)"
+>
+  @for (country of countries; track country.name) {
+    <option [value]="country.name" [selected]="country.name === selectedCountryName()">
+      {{ country.name }}
+    </option>
+  }
 </select>
-<select class="form-control">
-
-  <option >currency</option>
-
+<select
+  #currencySelect
+  class="form-control"
+  aria-label="Monnaie"
+  (change)="selectedCurrency.set(currencySelect.value)"
+>
+  @for (currency of selectedCountry().acceptedCurrencies; track currency) {
+    <option [value]="currency" [selected]="currency === selectedCurrency()">
+      {{ currency }}
+    </option>
+  }
 </select>
