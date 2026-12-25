@@ -1,3 +1,16 @@
 <form [formGroup]="form">
-  <input type="text" class="form-control" formControlName="search" />
+  <input
+    type="text"
+    class="form-control"
+    formControlName="search"
+    placeholder="Rechercher un cv par nom"
+    autocomplete="off"
+  />
 </form>
+
+<ul class="list-group mb-3" *ngIf="cvs$ | async as cvs">
+  <li class="list-group-item" *ngFor="let cv of cvs">
+    <app-item [cv]="cv"></app-item>
+  </li>
+  <li class="list-group-item text-muted" *ngIf="!cvs.length">Aucun cv trouvé</li>
+</ul>
