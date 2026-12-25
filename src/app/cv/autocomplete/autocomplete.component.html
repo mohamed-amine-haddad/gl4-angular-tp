@@ -1,3 +1,21 @@
-<form [formGroup]="form">
-  <input type="text" class="form-control" formControlName="search" />
-</form>
+<input
+  type="text"
+  class="form-control"
+  [formField]="searchField"
+  placeholder="Rechercher un cv par nom"
+  autocomplete="off"
+/>
+
+@if (suggestions.error()) {
+  <div class="alert alert-danger">La recherche a échoué, veuillez réessayer</div>
+} @else if (suggestions.hasValue()) {
+  <ul class="list-group mb-3">
+    @for (cv of suggestions.value(); track cv.id) {
+      <li class="list-group-item">
+        <app-item [cv]="cv" />
+      </li>
+    } @empty {
+      <li class="list-group-item text-muted">Aucun cv trouvé</li>
+    }
+  </ul>
+}
