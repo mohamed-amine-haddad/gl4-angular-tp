@@ -1,4 +1,5 @@
-@if (cv(); as cv) {
+@if (cvResource.hasValue()) {
+  @let cv = cvResource.value();
   <div class="d-flex justify-content-center">
     <div class="col-lg-8 push-lg-4">
       <div class="tab-content p-b-3">
@@ -46,4 +47,6 @@
       </div>
     </div>
   </div>
+} @else if (cvResource.isLoading()) {
+  <p class="text-center">Chargement...</p>
 }

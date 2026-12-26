@@ -1,6 +1,7 @@
 import { Injectable, inject, signal } from "@angular/core";
 import { Cv } from "../model/cv";
-import { Observable } from "rxjs";
+import { catchError, Observable, of, tap } from "rxjs";
+import { ToastrService } from "ngx-toastr";
 import { HttpClient, HttpParams } from "@angular/common/http";
 import { API } from "../../../config/api.config";
 
@@ -9,6 +10,13 @@ import { API } from "../../../config/api.config";
 })
 export class CvService {
   private http = inject(HttpClient);
+  private toastr = inject(ToastrService);
+
+  private readonly _deletions = signal(0);
+  /**
+   * Nombre de suppressions réussies : change quand une liste doit être rechargée
+   */
+  readonly deletions = this._deletions.asReadonly();
 
   private cvs: Cv[] = [];
     /**
@@ -49,6 +57,20 @@ export class CvService {
   }
 
   /**
+   * La liste des cvs de l'API, ou les données fictives en cas d'erreur
+   */
+  getCvsWithFallback(): Observable<Cv[]> {
+    return this.getCvs().pipe(
+      catchError(() => {
+        this.toastr.error(`
+          Attention!! Les données sont fictives, problème avec le serveur.
+          Veuillez contacter l'admin.`);
+        return of(this.getFakeCvs());
+      }),
+    );
+  }
+
+  /**
    *
    * supprime un cv par son id de l'API
    *
@@ -57,7 +79,9 @@ export class CvService {
    *
    */
   deleteCvById(id: number): Observable<any> {
-    return this.http.delete<any>(API.cv + id);
+    return this.http
+      .delete<any>(API.cv + id)
+      .pipe(tap(() => this._deletions.update((count) => count + 1)));
   }
 
   addCv(cv: Cv): Observable<Cv> {

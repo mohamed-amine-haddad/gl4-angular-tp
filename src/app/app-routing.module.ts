@@ -16,6 +16,8 @@ import { RhComponent } from "./optimizationPattern/rh/rh.component";
 import { TtcComponent } from "./components/ttc/ttc.component";
 import { CountryCurrencySelectorComponent } from "./tp2/currency-selector/country-currency-selector.component";
 import { ProductsFilterComponent } from "./tp2/products-filter/products-filter.component";
+import { MasterDetailsCvComponent } from "./cv/master-details-cv/master-details-cv.component";
+import { NoCvSelectedComponent } from "./cv/master-details-cv/no-cv-selected.component";
 
 const routes: Route[] = [
   { path: "login", component: LoginComponent },
@@ -28,6 +30,14 @@ const routes: Route[] = [
     component: CvComponent,
   },
   { path: "cv/add", component: AddCvComponent, canActivate: [AuthGuard] },
+  {
+    path: "cv/list",
+    component: MasterDetailsCvComponent,
+    children: [
+      { path: "", component: NoCvSelectedComponent },
+      { path: ":id", component: DetailsCvComponent },
+    ],
+  },
   { path: "cv/:id", component: DetailsCvComponent },
   {
     path: "",
@@ -47,7 +57,7 @@ const routes: Route[] = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [RouterModule.forRoot(routes, { bindToComponentInputs: true })],
   exports: [RouterModule],
 })
 export class AppRoutingModule {}

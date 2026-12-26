@@ -1,9 +1,10 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
+import { rxResource } from '@angular/core/rxjs-interop';
+import { catchError, EMPTY } from 'rxjs';
 import { Cv } from '../model/cv';
 import { CvService } from '../services/cv.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { APP_ROUTES } from '../../../config/routes.config';
 import { AuthService } from '../../auth/services/auth.service';
 import { DefaultImagePipe } from '../pipes/default-image.pipe';
 
@@ -13,31 +14,33 @@ import { DefaultImagePipe } from '../pipes/default-image.pipe';
     styleUrls: ['./details-cv.component.css'],
     imports: [DefaultImagePipe]
 })
-export class DetailsCvComponent implements OnInit {
+export class DetailsCvComponent {
   private cvService = inject(CvService);
   private router = inject(Router);
   private activatedRoute = inject(ActivatedRoute);
   private toastr = inject(ToastrService);
   authService = inject(AuthService);
 
-  readonly cv = signal<Cv | null>(null);
+  /** Le paramètre :id de la route */
+  readonly id = input.required<string>();
 
-  ngOnInit() {
-    const id = this.activatedRoute.snapshot.params['id'];
-    this.cvService.getCvById(+id).subscribe({
-        next: (cv) => {
-          this.cv.set(cv);
-        },
-        error: (e) => {
-          this.router.navigate([APP_ROUTES.cv]);
-        },
-      });
-  }
+  /** Le cv correspondant à l'id, rechargé à chaque changement d'id */
+  protected readonly cvResource = rxResource({
+    params: () => Number(this.id()),
+    stream: ({ params: id }) =>
+      this.cvService.getCvById(id).pipe(
+        catchError(() => {
+          this.goBack();
+          return EMPTY;
+        }),
+      ),
+  });
+
   deleteCv(cv: Cv) {
     this.cvService.deleteCvById(cv.id).subscribe({
       next: () => {
         this.toastr.success(`${cv.name} supprimé avec succès`);
-        this.router.navigate([APP_ROUTES.cv]);
+        this.goBack();
       },
       error: () => {
         this.toastr.error(
@@ -45,5 +48,10 @@ export class DetailsCvComponent implements OnInit {
         );
       },
     });
+  }
+
+  /** Remonte d'un niveau : /cv/list/5 -> /cv/list et /cv/5 -> /cv */
+  private goBack() {
+    this.router.navigate(['..'], { relativeTo: this.activatedRoute });
   }
 }
